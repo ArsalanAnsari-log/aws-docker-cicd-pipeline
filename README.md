@@ -13,12 +13,16 @@ An end-to-end Continuous Integration and Continuous Deployment (CI/CD) pipeline 
 - **CI/CD:** GitHub Actions
 - **Cloud Infrastructure:** AWS EC2 (Ubuntu 22.04), Security Groups (Ports 22, 80)
 
-## 🔐 Required GitHub Repository Secrets
-To run the pipeline, configure these secrets under **Settings → Secrets and variables → Actions**:
-- `DOCKER_USERNAME` — Docker Hub username
-- `DOCKER_PASSWORD` — Docker Hub access token
-- `EC2_HOST` — Public IPv4 address of the AWS EC2 instance
-- `EC2_SSH_KEY` — Private `.pem` key for SSH authentication
+## ⚙️ Setup & Configuration
+
+1. **Provision an AWS EC2 Instance:** Launch an Ubuntu or Amazon Linux instance, install Docker, and open inbound traffic on ports `22` (SSH) and `80` (HTTP).
+2. **Configure Repository Secrets:** Navigate to **Settings → Secrets and variables → Actions** and add the following encrypted variables:
+   - `DOCKER_USERNAME` — Docker Hub account username
+   - `DOCKER_PASSWORD` — Docker Hub personal access token
+   - `EC2_HOST` — Public IPv4 address of the target EC2 instance
+   - `EC2_SSH_KEY` — Private `.pem` key paired with the EC2 instance
+3. **Trigger Deployment:** Push any commit to the `main` branch to automatically build the image and update the running container.
+
 
 ## 🐛 Key Troubleshooting & Lessons Learned
 - **Port Binding:** Mapped host port `80` to container port `5000` (`-p 80:5000`) so users can access the app via the EC2 Public IP without specifying a port.
